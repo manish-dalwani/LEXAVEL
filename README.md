@@ -111,5 +111,13 @@ yourself only if you no longer need those files.
 
 ## Windows
 
-The Linux shell scripts are not used on Windows. Continue using the existing
-Windows application/build workflow and its bundled assets.
+LEXAVEL supports Windows 10 and Windows 11.
+
+### Download and Run
+
+1. Visit the [LEXAVEL Releases](https://github.com/manish-dalwani/LEXAVEL/releases/tag/v1.0) page.
+2. Download the latest `LEXAVEL.exe` file.
+3. Open the downloaded executable to launch the application.
+
+**No separate Python installation is required** when using the packaged executable.
+
