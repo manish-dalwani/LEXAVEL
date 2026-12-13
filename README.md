@@ -1,2 +1,115 @@
 # LEXAVEL
-LEXAVEL is a Python-based GUI application for high-speed wordlist and username generation, featuring custom character substitutions, flexible formatting, advanced sorting, word count estimation, live preview, and real-time RAM monitoring.
+
+LEXAVEL is a Tkinter wordlist and username generator. The Linux installation
+uses a project-local Python virtual environment and user-level terminal
+commands. Windows users can continue launching the existing application as
+they do today.
+
+## Linux requirements
+
+- Python 3.10 or newer
+- Tkinter for that Python version
+- Git, if installing by cloning the repository
+- Internet access for the first installation of the Excel export dependency
+
+On Kali Linux, Ubuntu, or Parrot OS, if Python, Tkinter, or `venv` is missing,
+install the operating-system packages first:
+
+```sh
+sudo apt update
+sudo apt install git python3 python3-venv python3-tk
+```
+
+Do not use `sudo pip install`. LEXAVEL installs Python packages only inside its
+own `.lexavel-venv` directory, avoiding Debian/Kali externally managed Python
+packages (PEP 668).
+
+## Install from GitHub
+
+Clone the repository and run the installer from its project directory:
+
+```sh
+git clone <LEXAVEL repository URL>
+cd <repository directory>
+bash install.sh
+```
+
+The installer checks for a compatible Python interpreter and Tkinter, creates
+the local virtual environment, installs or verifies only the dependencies in
+`requirements.txt`, checks that they import correctly, and registers `LEXAVEL`
+and `lexavel` in `~/.local/bin`. The current Excel export feature uses
+`openpyxl`; the rest of the application uses Python's standard library and
+Tkinter.
+
+The installer adds `~/.local/bin` to the common Bash and Zsh startup files when
+needed. Open a new terminal after installation. If your shell still cannot
+find the commands, run:
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+To make that change permanent for another shell, add the same line to that
+shell's startup file. The application and its launchers locate the checkout
+used during installation, so you can launch from any working directory:
+
+```sh
+LEXAVEL
+lexavel
+```
+
+## Update or repair
+
+From the same checkout, pull updates and rerun the installer:
+
+```sh
+git pull
+bash install.sh
+```
+
+The installer reuses its marked virtual environment. Compatible installed
+packages are kept; missing or out-of-range dependencies are installed or
+updated to satisfy `requirements.txt`. It will not replace unrelated commands
+already present in `~/.local/bin`.
+
+Check the source revision, Python version, dependency consistency, and launcher
+registration with:
+
+```sh
+bash install.sh --status
+```
+
+## Uninstall
+
+From the installed checkout, run:
+
+```sh
+bash uninstall.sh
+```
+
+This removes only launchers that point to this checkout, this installer's
+marked `.lexavel-venv`, and the PATH entries it added. It leaves the project
+source, settings, wordlists, and exported files in place. Remove the checkout
+yourself only if you no longer need those files.
+
+## Troubleshooting
+
+- **No compatible Python:** install Python 3.10 or newer using your Linux
+  distribution's package manager, then rerun `bash install.sh`.
+- **Tkinter missing:** install `python3-tk` (or the matching package for your
+  Python version). Tkinter is an operating-system Python component, not a pip
+  package.
+- **Cannot create `.lexavel-venv`:** install `python3-venv` and rerun the
+  installer. The installer does not modify system packages.
+- **Package download failed:** check the network or proxy, then rerun the
+  installer. Pip's detailed error is printed; the system Python remains
+  untouched.
+- **Command not found:** start a new terminal or add `~/.local/bin` to the
+  active shell's PATH as shown above.
+- **Excel export says `openpyxl` is missing:** run `bash install.sh` from the
+  installed checkout to repair and verify its dependencies.
+
+## Windows
+
+The Linux shell scripts are not used on Windows. Continue using the existing
+Windows application/build workflow and its bundled assets.

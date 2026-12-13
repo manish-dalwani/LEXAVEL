@@ -1,0 +1,3 @@
+# Optional export functionality used for Excel (.xlsx) files.
+openpyxl>=3.1,<4
+numpy>=1.26,<3

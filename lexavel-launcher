@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_PATH=$(readlink -f -- "$0") || {
+    printf '%s\n' 'LEXAVEL could not locate its installed launcher.' >&2
+    exit 1
+}
+APP_DIR=$(CDPATH= cd -- "$(dirname -- "$SCRIPT_PATH")" && pwd -P)
+VENV_PYTHON="$APP_DIR/.lexavel-venv/bin/python"
+
+if [ ! -x "$VENV_PYTHON" ]; then
+    printf 'LEXAVEL is not installed in %s. Run: bash "%s/install.sh"\n' \
+        "$APP_DIR" "$APP_DIR" >&2
+    exit 1
+fi
+
+cd "$APP_DIR"
+exec "$VENV_PYTHON" "$APP_DIR/main.py" "$@"
