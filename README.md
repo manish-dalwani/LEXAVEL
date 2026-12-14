@@ -1,9 +1,27 @@
-# LEXAVEL
+# LEXAVEL – Lexical Velocity
 
-LEXAVEL is a Tkinter wordlist and username generator. The Linux installation
-uses a project-local Python virtual environment and user-level terminal
-commands. Windows users can continue launching the existing application as
-they do today.
+**LEXAVEL (Lexical Velocity)** is a customizable, high-speed wordlist generator designed to generate large-scale wordlists with flexible text construction and advanced customization capabilities.
+
+The name combines two concepts:
+- **Lexical** – Words, vocabulary, and lexicon.
+- **Velocity** – Speed and rapid generation.
+
+Together, *Lexical Velocity* represents LEXAVEL's core purpose: generating large volumes of customized words quickly and efficiently.
+
+LEXAVEL uses a **Prefix / Main / Suffix** text-construction model, allowing users to combine different text components to create customized wordlists. It also provides multiple layers of positional and character-level constraints, giving users greater control over the generated output.
+
+### Key Capabilities
+
+- **Prefix / Main / Suffix Model:** Construct words by combining configurable text components.
+- **Fix Position:** Define specific characters at particular positions.
+- **Fix Characters:** Include required characters in generated words.
+- **Within-Box Unique:** Apply character uniqueness constraints within individual input boxes.
+- **Cross-Box Unique:** Apply uniqueness constraints across multiple input boxes.
+- **Case Formatting:** Configure the case format of generated output.
+- **Large-Scale Generation:** Generate extensive customized wordlists with a focus on speed and efficiency.
+
+LEXAVEL aims to provide flexibility, precision, and performance in wordlist generation through a customizable approach to text construction.
+
 
 ## Linux requirements
 
