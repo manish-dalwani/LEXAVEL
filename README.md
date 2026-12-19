@@ -139,3 +139,19 @@ LEXAVEL supports Windows 10 and Windows 11.
 
 **No separate Python installation is required** when using the packaged executable.
 
+## User Manual
+
+New to LEXAVEL? Read the user manual to understand its features and learn how to generate customized wordlists.
+
+- [User Manual (PDF)](/LEXAVEL_User_Manual.pdf)
+
+## **Authors**
+- [@manish-dalwani](https://github.com/manish-dalwani)
+
+## **Contribute & Collaborate!**
+
+If you find bugs, discover vulnerabilities, or want to add features, feel free to open an issue or submit a pull request. Let’s make this tool even better together! Connect with me on [**LinkedIn**](https://www.linkedin.com/in/manish-dalwani/)
+
+## **License**
+This project is licensed under [MPL-2.0](https://github.com/manish-dalwani/LEXAVEL/blob/main/LICENSE), meaning you can freely use and modify the code, but selling it without permission is not allowed.
+
